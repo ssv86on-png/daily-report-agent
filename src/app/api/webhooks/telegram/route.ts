@@ -44,13 +44,15 @@ export async function POST(request: NextRequest) {
 
     const chat = msg.chat;
 
+    const myChatId = Number(process.env.TELEGRAM_MY_CHAT_ID || 0);
+
     const record = {
       chat_id: chat.id,
       from_name: msg.from ? [msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') : null,
       from_username: msg.from?.username || null,
       message_text: msg.text || msg.caption || null,
       business_connection_id: msg.business_connection_id || null,
-      is_from_owner: false,
+      is_from_owner: msg.from?.id === myChatId,
       chat_title: chat.title || null,
       chat_type: chat.type || 'private',
       message_id: msg.message_id || null,
